@@ -1,0 +1,5 @@
+id,name,asset_type,domain,manufacturer,product_model,software_version,network_zone,criticality
+AST-WTR-PLC09,Clarifier Scraper Controller,PLC,Water,Rockwell Automation,Allen-Bradley ControlLogix 5580,v33.011,Control Zone (L2),High
+AST-ELC-SW04,Ring Main Unit Feeder Switch,Network Device,Electricity,ABB,SafePlus 12kV,v4.02,Substation Control Zone (L2),Critical
+AST-WTR-VLV01,Main Effluent Throttle Valve,RTU,Water,Emerson,Fisher FIELDVUE DVC6200,v2.14,Field Device Zone (L1),High
+AST-ELC-BKR02,HV Generator Circuit Breaker Relay,Electricity Meter,Electricity,Schweitzer Engineering,SEL-751A,v3.80,Control Zone (L2),Critical

@@ -1,0 +1,1364 @@
+{
+  "water_preprocessor": {
+    "domain": "Water",
+    "version": "2.1.0",
+    "status": "Research",
+    "training_dataset": "Synthetic water telemetry (batadal_water_clean.csv)",
+    "dataset_sha256": "2dad3d373b4ec44291618d1866297db86ab74a819a01f23257f13783c6568d5e",
+    "features": [
+      "L_T1",
+      "L_T2",
+      "L_T3",
+      "L_T4",
+      "L_T5",
+      "L_T6",
+      "L_T7",
+      "F_PU1",
+      "F_PU2",
+      "F_PU3",
+      "F_PU4",
+      "F_PU5",
+      "F_PU6",
+      "F_PU7",
+      "F_PU8",
+      "F_PU9",
+      "F_PU10",
+      "F_PU11",
+      "F_V2",
+      "P_J280",
+      "P_J269",
+      "P_J300",
+      "P_J307",
+      "P_J317",
+      "turbidity_ntu",
+      "free_chlorine_mg_l"
+    ],
+    "splits": {
+      "train": {
+        "start_row": 0,
+        "end_row": 6131,
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-09-13T11:00:00+00:00",
+        "class_counts": {
+          "Normal": 5912,
+          "Tank_Overflow_Surge": 72,
+          "Pump_Speed_Tampering": 60,
+          "Sensor_Bias_Drift": 48,
+          "Valve_Freeze": 40
+        }
+      },
+      "validation": {
+        "start_row": 6132,
+        "end_row": 7006,
+        "start": "2025-09-13T12:00:00+00:00",
+        "end": "2025-10-19T22:00:00+00:00",
+        "class_counts": {
+          "Normal": 805,
+          "Chemical_Overdose": 70
+        }
+      },
+      "test": {
+        "start_row": 7007,
+        "end_row": 8759,
+        "start": "2025-10-19T23:00:00+00:00",
+        "end": "2025-12-31T23:00:00+00:00",
+        "class_counts": {
+          "Normal": 1673,
+          "Replay_Attack": 80
+        }
+      }
+    },
+    "unseen_validation_classes": [
+      "Chemical_Overdose"
+    ],
+    "unseen_test_classes": [
+      "Replay_Attack"
+    ],
+    "limitations": "Synthetic single-episode incident classes. The final period contains no known incident class.",
+    "libraries": {
+      "sklearn": "1.9.1",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0",
+      "numpy": "2.3.3",
+      "pandas": "3.0.0"
+    },
+    "random_seed": 42,
+    "type": "Preprocessor",
+    "scaler": "RobustScaler",
+    "artifact_file": "water_preprocessor-020d231e42aa.joblib",
+    "sha256": "55452513801942620950c6c513f5ee281303fcc9e4c8476871e95c6dafdf1868",
+    "run_id": "020d231e42aa",
+    "saved_at": "2026-11-12T11:15:25.761149+00:00"
+  },
+  "water_isolation_forest": {
+    "domain": "Water",
+    "version": "2.1.0",
+    "status": "Research",
+    "training_dataset": "Synthetic water telemetry (batadal_water_clean.csv)",
+    "dataset_sha256": "2dad3d373b4ec44291618d1866297db86ab74a819a01f23257f13783c6568d5e",
+    "features": [
+      "L_T1",
+      "L_T2",
+      "L_T3",
+      "L_T4",
+      "L_T5",
+      "L_T6",
+      "L_T7",
+      "F_PU1",
+      "F_PU2",
+      "F_PU3",
+      "F_PU4",
+      "F_PU5",
+      "F_PU6",
+      "F_PU7",
+      "F_PU8",
+      "F_PU9",
+      "F_PU10",
+      "F_PU11",
+      "F_V2",
+      "P_J280",
+      "P_J269",
+      "P_J300",
+      "P_J307",
+      "P_J317",
+      "turbidity_ntu",
+      "free_chlorine_mg_l"
+    ],
+    "splits": {
+      "train": {
+        "start_row": 0,
+        "end_row": 6131,
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-09-13T11:00:00+00:00",
+        "class_counts": {
+          "Normal": 5912,
+          "Tank_Overflow_Surge": 72,
+          "Pump_Speed_Tampering": 60,
+          "Sensor_Bias_Drift": 48,
+          "Valve_Freeze": 40
+        }
+      },
+      "validation": {
+        "start_row": 6132,
+        "end_row": 7006,
+        "start": "2025-09-13T12:00:00+00:00",
+        "end": "2025-10-19T22:00:00+00:00",
+        "class_counts": {
+          "Normal": 805,
+          "Chemical_Overdose": 70
+        }
+      },
+      "test": {
+        "start_row": 7007,
+        "end_row": 8759,
+        "start": "2025-10-19T23:00:00+00:00",
+        "end": "2025-12-31T23:00:00+00:00",
+        "class_counts": {
+          "Normal": 1673,
+          "Replay_Attack": 80
+        }
+      }
+    },
+    "unseen_validation_classes": [
+      "Chemical_Overdose"
+    ],
+    "unseen_test_classes": [
+      "Replay_Attack"
+    ],
+    "limitations": "Synthetic single-episode incident classes. The final period contains no known incident class.",
+    "libraries": {
+      "sklearn": "1.9.1",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0",
+      "numpy": "2.3.3",
+      "pandas": "3.0.0"
+    },
+    "random_seed": 42,
+    "type": "AnomalyDetector",
+    "algorithm": "Isolation Forest",
+    "validation_threshold": 0.5220305755931216,
+    "contamination": 0.045,
+    "threshold_policy": "Maximum validation anomaly F1; higher score threshold breaks ties",
+    "metrics": {
+      "accuracy": 0.9487,
+      "precision": 0.2222,
+      "recall": 0.05,
+      "f1_score": 0.0816,
+      "false_positive_rate": 0.0084,
+      "roc_auc": 0.7147,
+      "confusion_matrix": {
+        "true_negative": 1659,
+        "false_positive": 14,
+        "false_negative": 76,
+        "true_positive": 4
+      },
+      "sample_counts": {
+        "total_test_samples": 1753,
+        "actual_attacks": 80,
+        "actual_normals": 1673
+      }
+    },
+    "validation_metrics": {
+      "accuracy": 0.9909,
+      "precision": 0.8974,
+      "recall": 1.0,
+      "f1_score": 0.9459,
+      "false_positive_rate": 0.0099,
+      "roc_auc": 0.9965,
+      "confusion_matrix": {
+        "true_negative": 797,
+        "false_positive": 8,
+        "false_negative": 0,
+        "true_positive": 70
+      },
+      "sample_counts": {
+        "total_test_samples": 875,
+        "actual_attacks": 70,
+        "actual_normals": 805
+      }
+    },
+    "artifact_file": "water_isolation_forest-020d231e42aa.joblib",
+    "sha256": "48446eee543a97fb5984e59badee8e7b5c3388fda20255861006f1174d5771d4",
+    "run_id": "020d231e42aa",
+    "saved_at": "2026-11-12T11:15:25.761149+00:00"
+  },
+  "water_random_forest": {
+    "domain": "Water",
+    "version": "2.1.0",
+    "status": "Research",
+    "training_dataset": "Synthetic water telemetry (batadal_water_clean.csv)",
+    "dataset_sha256": "2dad3d373b4ec44291618d1866297db86ab74a819a01f23257f13783c6568d5e",
+    "features": [
+      "L_T1",
+      "L_T2",
+      "L_T3",
+      "L_T4",
+      "L_T5",
+      "L_T6",
+      "L_T7",
+      "F_PU1",
+      "F_PU2",
+      "F_PU3",
+      "F_PU4",
+      "F_PU5",
+      "F_PU6",
+      "F_PU7",
+      "F_PU8",
+      "F_PU9",
+      "F_PU10",
+      "F_PU11",
+      "F_V2",
+      "P_J280",
+      "P_J269",
+      "P_J300",
+      "P_J307",
+      "P_J317",
+      "turbidity_ntu",
+      "free_chlorine_mg_l"
+    ],
+    "splits": {
+      "train": {
+        "start_row": 0,
+        "end_row": 6131,
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-09-13T11:00:00+00:00",
+        "class_counts": {
+          "Normal": 5912,
+          "Tank_Overflow_Surge": 72,
+          "Pump_Speed_Tampering": 60,
+          "Sensor_Bias_Drift": 48,
+          "Valve_Freeze": 40
+        }
+      },
+      "validation": {
+        "start_row": 6132,
+        "end_row": 7006,
+        "start": "2025-09-13T12:00:00+00:00",
+        "end": "2025-10-19T22:00:00+00:00",
+        "class_counts": {
+          "Normal": 805,
+          "Chemical_Overdose": 70
+        }
+      },
+      "test": {
+        "start_row": 7007,
+        "end_row": 8759,
+        "start": "2025-10-19T23:00:00+00:00",
+        "end": "2025-12-31T23:00:00+00:00",
+        "class_counts": {
+          "Normal": 1673,
+          "Replay_Attack": 80
+        }
+      }
+    },
+    "unseen_validation_classes": [
+      "Chemical_Overdose"
+    ],
+    "unseen_test_classes": [
+      "Replay_Attack"
+    ],
+    "limitations": "Synthetic single-episode incident classes. The final period contains no known incident class.",
+    "libraries": {
+      "sklearn": "1.9.1",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0",
+      "numpy": "2.3.3",
+      "pandas": "3.0.0"
+    },
+    "random_seed": 42,
+    "type": "ThreatClassifier",
+    "algorithm": "Random Forest",
+    "classes": [
+      "Normal",
+      "Pump_Speed_Tampering",
+      "Sensor_Bias_Drift",
+      "Tank_Overflow_Surge",
+      "Valve_Freeze"
+    ],
+    "feature_importances": {
+      "L_T1": 0.1177,
+      "L_T2": 0.0465,
+      "L_T3": 0.0576,
+      "L_T4": 0.0988,
+      "L_T5": 0.0904,
+      "L_T6": 0.0602,
+      "L_T7": 0.0594,
+      "F_PU1": 0.0709,
+      "F_PU2": 0.0006,
+      "F_PU3": 0.0001,
+      "F_PU4": 0.0003,
+      "F_PU5": 0.001,
+      "F_PU6": 0.0002,
+      "F_PU7": 0.0006,
+      "F_PU8": 0.0005,
+      "F_PU9": 0.0002,
+      "F_PU10": 0.009,
+      "F_PU11": 0.0109,
+      "F_V2": 0.0993,
+      "P_J280": 0.0923,
+      "P_J269": 0.0003,
+      "P_J300": 0.0678,
+      "P_J307": 0.0003,
+      "P_J317": 0.1136,
+      "turbidity_ntu": 0.0011,
+      "free_chlorine_mg_l": 0.0005
+    },
+    "metrics": {
+      "accuracy": 0.9544,
+      "macro_f1": 0.4883,
+      "weighted_f1": 0.9321,
+      "macro_average": {
+        "precision": 0.4772,
+        "recall": 0.5,
+        "f1_score": 0.4883,
+        "support": 1753
+      },
+      "weighted_average": {
+        "precision": 0.9108,
+        "recall": 0.9544,
+        "f1_score": 0.9321,
+        "support": 1753
+      },
+      "per_class_summary": {
+        "Normal": {
+          "precision": 0.9544,
+          "recall": 1.0,
+          "f1_score": 0.9766,
+          "support": 1673
+        },
+        "Replay_Attack": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 80
+        }
+      },
+      "confusion_labels": [
+        "Normal",
+        "Replay_Attack"
+      ],
+      "confusion_matrix": [
+        [
+          1673,
+          0
+        ],
+        [
+          80,
+          0
+        ]
+      ],
+      "prediction_counts": {
+        "Normal": 1753,
+        "Replay_Attack": 0
+      },
+      "unseen_test_classes": [
+        "Replay_Attack"
+      ],
+      "training_classes_without_test_support": [
+        "Pump_Speed_Tampering",
+        "Sensor_Bias_Drift",
+        "Tank_Overflow_Surge",
+        "Valve_Freeze"
+      ]
+    },
+    "validation_metrics": {
+      "accuracy": 0.92,
+      "macro_f1": 0.4792,
+      "weighted_f1": 0.8817,
+      "macro_average": {
+        "precision": 0.46,
+        "recall": 0.5,
+        "f1_score": 0.4792,
+        "support": 875
+      },
+      "weighted_average": {
+        "precision": 0.8464,
+        "recall": 0.92,
+        "f1_score": 0.8817,
+        "support": 875
+      },
+      "per_class_summary": {
+        "Chemical_Overdose": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 70
+        },
+        "Normal": {
+          "precision": 0.92,
+          "recall": 1.0,
+          "f1_score": 0.9583,
+          "support": 805
+        }
+      },
+      "confusion_labels": [
+        "Chemical_Overdose",
+        "Normal"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          70
+        ],
+        [
+          0,
+          805
+        ]
+      ],
+      "prediction_counts": {
+        "Chemical_Overdose": 0,
+        "Normal": 875
+      },
+      "unseen_test_classes": [
+        "Chemical_Overdose"
+      ],
+      "training_classes_without_test_support": [
+        "Pump_Speed_Tampering",
+        "Sensor_Bias_Drift",
+        "Tank_Overflow_Surge",
+        "Valve_Freeze"
+      ]
+    },
+    "artifact_file": "water_random_forest-020d231e42aa.joblib",
+    "sha256": "5a48d4938c7a70f92746abef9ecae528140193558cc8b8738ea3efb338f8af7b",
+    "run_id": "020d231e42aa",
+    "saved_at": "2026-11-12T11:15:25.761149+00:00"
+  },
+  "water_xgboost": {
+    "domain": "Water",
+    "version": "2.1.0",
+    "status": "Research",
+    "training_dataset": "Synthetic water telemetry (batadal_water_clean.csv)",
+    "dataset_sha256": "2dad3d373b4ec44291618d1866297db86ab74a819a01f23257f13783c6568d5e",
+    "features": [
+      "L_T1",
+      "L_T2",
+      "L_T3",
+      "L_T4",
+      "L_T5",
+      "L_T6",
+      "L_T7",
+      "F_PU1",
+      "F_PU2",
+      "F_PU3",
+      "F_PU4",
+      "F_PU5",
+      "F_PU6",
+      "F_PU7",
+      "F_PU8",
+      "F_PU9",
+      "F_PU10",
+      "F_PU11",
+      "F_V2",
+      "P_J280",
+      "P_J269",
+      "P_J300",
+      "P_J307",
+      "P_J317",
+      "turbidity_ntu",
+      "free_chlorine_mg_l"
+    ],
+    "splits": {
+      "train": {
+        "start_row": 0,
+        "end_row": 6131,
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-09-13T11:00:00+00:00",
+        "class_counts": {
+          "Normal": 5912,
+          "Tank_Overflow_Surge": 72,
+          "Pump_Speed_Tampering": 60,
+          "Sensor_Bias_Drift": 48,
+          "Valve_Freeze": 40
+        }
+      },
+      "validation": {
+        "start_row": 6132,
+        "end_row": 7006,
+        "start": "2025-09-13T12:00:00+00:00",
+        "end": "2025-10-19T22:00:00+00:00",
+        "class_counts": {
+          "Normal": 805,
+          "Chemical_Overdose": 70
+        }
+      },
+      "test": {
+        "start_row": 7007,
+        "end_row": 8759,
+        "start": "2025-10-19T23:00:00+00:00",
+        "end": "2025-12-31T23:00:00+00:00",
+        "class_counts": {
+          "Normal": 1673,
+          "Replay_Attack": 80
+        }
+      }
+    },
+    "unseen_validation_classes": [
+      "Chemical_Overdose"
+    ],
+    "unseen_test_classes": [
+      "Replay_Attack"
+    ],
+    "limitations": "Synthetic single-episode incident classes. The final period contains no known incident class.",
+    "libraries": {
+      "sklearn": "1.9.1",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0",
+      "numpy": "2.3.3",
+      "pandas": "3.0.0"
+    },
+    "random_seed": 42,
+    "type": "ThreatClassifier",
+    "algorithm": "XGBoost",
+    "classes": [
+      "Normal",
+      "Pump_Speed_Tampering",
+      "Sensor_Bias_Drift",
+      "Tank_Overflow_Surge",
+      "Valve_Freeze"
+    ],
+    "feature_importances": {
+      "L_T1": 0.0684,
+      "L_T2": 0.0808,
+      "L_T3": 0.0073,
+      "L_T4": 0.0472,
+      "L_T5": 0.0271,
+      "L_T6": 0.0136,
+      "L_T7": 0.0199,
+      "F_PU1": 0.3488,
+      "F_PU2": 0.0,
+      "F_PU3": 0.0,
+      "F_PU4": 0.0,
+      "F_PU5": 0.0,
+      "F_PU6": 0.0,
+      "F_PU7": 0.0004,
+      "F_PU8": 0.0062,
+      "F_PU9": 0.0,
+      "F_PU10": 0.0,
+      "F_PU11": 0.0112,
+      "F_V2": 0.0032,
+      "P_J280": 0.0014,
+      "P_J269": 0.0,
+      "P_J300": 0.1849,
+      "P_J307": 0.0,
+      "P_J317": 0.167,
+      "turbidity_ntu": 0.0125,
+      "free_chlorine_mg_l": 0.0
+    },
+    "metrics": {
+      "accuracy": 0.9532,
+      "macro_f1": 0.3254,
+      "weighted_f1": 0.9315,
+      "macro_average": {
+        "precision": 0.3181,
+        "recall": 0.3329,
+        "f1_score": 0.3254,
+        "support": 1753
+      },
+      "weighted_average": {
+        "precision": 0.9108,
+        "recall": 0.9532,
+        "f1_score": 0.9315,
+        "support": 1753
+      },
+      "per_class_summary": {
+        "Normal": {
+          "precision": 0.9543,
+          "recall": 0.9988,
+          "f1_score": 0.9761,
+          "support": 1673
+        },
+        "Pump_Speed_Tampering": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "Replay_Attack": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 80
+        }
+      },
+      "confusion_labels": [
+        "Normal",
+        "Pump_Speed_Tampering",
+        "Replay_Attack"
+      ],
+      "confusion_matrix": [
+        [
+          1671,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          80,
+          0,
+          0
+        ]
+      ],
+      "prediction_counts": {
+        "Normal": 1751,
+        "Pump_Speed_Tampering": 2,
+        "Replay_Attack": 0
+      },
+      "unseen_test_classes": [
+        "Replay_Attack"
+      ],
+      "training_classes_without_test_support": [
+        "Pump_Speed_Tampering",
+        "Sensor_Bias_Drift",
+        "Tank_Overflow_Surge",
+        "Valve_Freeze"
+      ]
+    },
+    "validation_metrics": {
+      "accuracy": 0.92,
+      "macro_f1": 0.4792,
+      "weighted_f1": 0.8817,
+      "macro_average": {
+        "precision": 0.46,
+        "recall": 0.5,
+        "f1_score": 0.4792,
+        "support": 875
+      },
+      "weighted_average": {
+        "precision": 0.8464,
+        "recall": 0.92,
+        "f1_score": 0.8817,
+        "support": 875
+      },
+      "per_class_summary": {
+        "Chemical_Overdose": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 70
+        },
+        "Normal": {
+          "precision": 0.92,
+          "recall": 1.0,
+          "f1_score": 0.9583,
+          "support": 805
+        }
+      },
+      "confusion_labels": [
+        "Chemical_Overdose",
+        "Normal"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          70
+        ],
+        [
+          0,
+          805
+        ]
+      ],
+      "prediction_counts": {
+        "Chemical_Overdose": 0,
+        "Normal": 875
+      },
+      "unseen_test_classes": [
+        "Chemical_Overdose"
+      ],
+      "training_classes_without_test_support": [
+        "Pump_Speed_Tampering",
+        "Sensor_Bias_Drift",
+        "Tank_Overflow_Surge",
+        "Valve_Freeze"
+      ]
+    },
+    "artifact_file": "water_xgboost-020d231e42aa.joblib",
+    "sha256": "e8e35a5b74dff86cb9b6f994f3509c791424f2f9ca43449c721d234deebb5d59",
+    "run_id": "020d231e42aa",
+    "saved_at": "2026-11-12T11:15:25.761149+00:00"
+  },
+  "electricity_preprocessor": {
+    "domain": "Electricity",
+    "version": "2.1.0",
+    "status": "Research",
+    "training_dataset": "Synthetic electricity telemetry (electricity_telemetry_clean.csv)",
+    "dataset_sha256": "cc85fafb9c5d84526a996eed52a5c7601c3a094ce70e7ae6449760a5169b3fab",
+    "features": [
+      "global_active_power_kw",
+      "global_reactive_power_kvar",
+      "voltage_v",
+      "current_a",
+      "power_factor",
+      "frequency_hz",
+      "thd_percent",
+      "substation_temp_c"
+    ],
+    "splits": {
+      "train": {
+        "start_row": 0,
+        "end_row": 6131,
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-09-13T11:00:00+00:00",
+        "class_counts": {
+          "Normal": 5910,
+          "Voltage_Sag": 60,
+          "False_Data_Injection": 60,
+          "Frequency_Instability": 40,
+          "Harmonic_Resonance": 32,
+          "Voltage_Surge": 30
+        }
+      },
+      "validation": {
+        "start_row": 6132,
+        "end_row": 7006,
+        "start": "2025-09-13T12:00:00+00:00",
+        "end": "2025-10-19T22:00:00+00:00",
+        "class_counts": {
+          "Normal": 857,
+          "Harmonic_Resonance": 18
+        }
+      },
+      "test": {
+        "start_row": 7007,
+        "end_row": 8759,
+        "start": "2025-10-19T23:00:00+00:00",
+        "end": "2025-12-31T23:00:00+00:00",
+        "class_counts": {
+          "Normal": 1703,
+          "Thermal_Overload": 50
+        }
+      }
+    },
+    "unseen_validation_classes": [],
+    "unseen_test_classes": [
+      "Thermal_Overload"
+    ],
+    "limitations": "Synthetic single-episode incident classes. The final period contains no known incident class.",
+    "libraries": {
+      "sklearn": "1.9.1",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0",
+      "numpy": "2.3.3",
+      "pandas": "3.0.0"
+    },
+    "random_seed": 42,
+    "type": "Preprocessor",
+    "scaler": "RobustScaler",
+    "artifact_file": "electricity_preprocessor-020d231e42aa.joblib",
+    "sha256": "25ba071d967ad08cf345e122eb64e477e414e398b5e6554367788a11562ab05b",
+    "run_id": "020d231e42aa",
+    "saved_at": "2026-11-12T11:15:25.761149+00:00"
+  },
+  "electricity_isolation_forest": {
+    "domain": "Electricity",
+    "version": "2.1.0",
+    "status": "Research",
+    "training_dataset": "Synthetic electricity telemetry (electricity_telemetry_clean.csv)",
+    "dataset_sha256": "cc85fafb9c5d84526a996eed52a5c7601c3a094ce70e7ae6449760a5169b3fab",
+    "features": [
+      "global_active_power_kw",
+      "global_reactive_power_kvar",
+      "voltage_v",
+      "current_a",
+      "power_factor",
+      "frequency_hz",
+      "thd_percent",
+      "substation_temp_c"
+    ],
+    "splits": {
+      "train": {
+        "start_row": 0,
+        "end_row": 6131,
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-09-13T11:00:00+00:00",
+        "class_counts": {
+          "Normal": 5910,
+          "Voltage_Sag": 60,
+          "False_Data_Injection": 60,
+          "Frequency_Instability": 40,
+          "Harmonic_Resonance": 32,
+          "Voltage_Surge": 30
+        }
+      },
+      "validation": {
+        "start_row": 6132,
+        "end_row": 7006,
+        "start": "2025-09-13T12:00:00+00:00",
+        "end": "2025-10-19T22:00:00+00:00",
+        "class_counts": {
+          "Normal": 857,
+          "Harmonic_Resonance": 18
+        }
+      },
+      "test": {
+        "start_row": 7007,
+        "end_row": 8759,
+        "start": "2025-10-19T23:00:00+00:00",
+        "end": "2025-12-31T23:00:00+00:00",
+        "class_counts": {
+          "Normal": 1703,
+          "Thermal_Overload": 50
+        }
+      }
+    },
+    "unseen_validation_classes": [],
+    "unseen_test_classes": [
+      "Thermal_Overload"
+    ],
+    "limitations": "Synthetic single-episode incident classes. The final period contains no known incident class.",
+    "libraries": {
+      "sklearn": "1.9.1",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0",
+      "numpy": "2.3.3",
+      "pandas": "3.0.0"
+    },
+    "random_seed": 42,
+    "type": "AnomalyDetector",
+    "algorithm": "Isolation Forest",
+    "validation_threshold": 0.6054565965461144,
+    "contamination": 0.035,
+    "threshold_policy": "Maximum validation anomaly F1; higher score threshold breaks ties",
+    "metrics": {
+      "accuracy": 0.9715,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.0,
+      "roc_auc": 0.8926,
+      "confusion_matrix": {
+        "true_negative": 1703,
+        "false_positive": 0,
+        "false_negative": 50,
+        "true_positive": 0
+      },
+      "sample_counts": {
+        "total_test_samples": 1753,
+        "actual_attacks": 50,
+        "actual_normals": 1703
+      }
+    },
+    "validation_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": {
+        "true_negative": 857,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_positive": 18
+      },
+      "sample_counts": {
+        "total_test_samples": 875,
+        "actual_attacks": 18,
+        "actual_normals": 857
+      }
+    },
+    "artifact_file": "electricity_isolation_forest-020d231e42aa.joblib",
+    "sha256": "90f80b061c6be2925acc455fcb7d44cd9b99589b8cd21c1a99751452ea0f2b4b",
+    "run_id": "020d231e42aa",
+    "saved_at": "2026-11-12T11:15:25.761149+00:00"
+  },
+  "electricity_random_forest": {
+    "domain": "Electricity",
+    "version": "2.1.0",
+    "status": "Research",
+    "training_dataset": "Synthetic electricity telemetry (electricity_telemetry_clean.csv)",
+    "dataset_sha256": "cc85fafb9c5d84526a996eed52a5c7601c3a094ce70e7ae6449760a5169b3fab",
+    "features": [
+      "global_active_power_kw",
+      "global_reactive_power_kvar",
+      "voltage_v",
+      "current_a",
+      "power_factor",
+      "frequency_hz",
+      "thd_percent",
+      "substation_temp_c"
+    ],
+    "splits": {
+      "train": {
+        "start_row": 0,
+        "end_row": 6131,
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-09-13T11:00:00+00:00",
+        "class_counts": {
+          "Normal": 5910,
+          "Voltage_Sag": 60,
+          "False_Data_Injection": 60,
+          "Frequency_Instability": 40,
+          "Harmonic_Resonance": 32,
+          "Voltage_Surge": 30
+        }
+      },
+      "validation": {
+        "start_row": 6132,
+        "end_row": 7006,
+        "start": "2025-09-13T12:00:00+00:00",
+        "end": "2025-10-19T22:00:00+00:00",
+        "class_counts": {
+          "Normal": 857,
+          "Harmonic_Resonance": 18
+        }
+      },
+      "test": {
+        "start_row": 7007,
+        "end_row": 8759,
+        "start": "2025-10-19T23:00:00+00:00",
+        "end": "2025-12-31T23:00:00+00:00",
+        "class_counts": {
+          "Normal": 1703,
+          "Thermal_Overload": 50
+        }
+      }
+    },
+    "unseen_validation_classes": [],
+    "unseen_test_classes": [
+      "Thermal_Overload"
+    ],
+    "limitations": "Synthetic single-episode incident classes. The final period contains no known incident class.",
+    "libraries": {
+      "sklearn": "1.9.1",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0",
+      "numpy": "2.3.3",
+      "pandas": "3.0.0"
+    },
+    "random_seed": 42,
+    "type": "ThreatClassifier",
+    "algorithm": "Random Forest",
+    "classes": [
+      "False_Data_Injection",
+      "Frequency_Instability",
+      "Harmonic_Resonance",
+      "Normal",
+      "Voltage_Sag",
+      "Voltage_Surge"
+    ],
+    "feature_importances": {
+      "global_active_power_kw": 0.1935,
+      "global_reactive_power_kvar": 0.0143,
+      "voltage_v": 0.3087,
+      "current_a": 0.0926,
+      "power_factor": 0.1315,
+      "frequency_hz": 0.1545,
+      "thd_percent": 0.0916,
+      "substation_temp_c": 0.0134
+    },
+    "metrics": {
+      "accuracy": 0.9709,
+      "macro_f1": 0.3284,
+      "weighted_f1": 0.9571,
+      "macro_average": {
+        "precision": 0.3238,
+        "recall": 0.3331,
+        "f1_score": 0.3284,
+        "support": 1753
+      },
+      "weighted_average": {
+        "precision": 0.9438,
+        "recall": 0.9709,
+        "f1_score": 0.9571,
+        "support": 1753
+      },
+      "per_class_summary": {
+        "Frequency_Instability": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "Normal": {
+          "precision": 0.9715,
+          "recall": 0.9994,
+          "f1_score": 0.9852,
+          "support": 1703
+        },
+        "Thermal_Overload": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 50
+        }
+      },
+      "confusion_labels": [
+        "Frequency_Instability",
+        "Normal",
+        "Thermal_Overload"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1702,
+          0
+        ],
+        [
+          0,
+          50,
+          0
+        ]
+      ],
+      "prediction_counts": {
+        "Frequency_Instability": 1,
+        "Normal": 1752,
+        "Thermal_Overload": 0
+      },
+      "unseen_test_classes": [
+        "Thermal_Overload"
+      ],
+      "training_classes_without_test_support": [
+        "False_Data_Injection",
+        "Frequency_Instability",
+        "Harmonic_Resonance",
+        "Voltage_Sag",
+        "Voltage_Surge"
+      ]
+    },
+    "validation_metrics": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "macro_average": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 875
+      },
+      "weighted_average": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 875
+      },
+      "per_class_summary": {
+        "Harmonic_Resonance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 18
+        },
+        "Normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 857
+        }
+      },
+      "confusion_labels": [
+        "Harmonic_Resonance",
+        "Normal"
+      ],
+      "confusion_matrix": [
+        [
+          18,
+          0
+        ],
+        [
+          0,
+          857
+        ]
+      ],
+      "prediction_counts": {
+        "Harmonic_Resonance": 18,
+        "Normal": 857
+      },
+      "unseen_test_classes": [],
+      "training_classes_without_test_support": [
+        "False_Data_Injection",
+        "Frequency_Instability",
+        "Voltage_Sag",
+        "Voltage_Surge"
+      ]
+    },
+    "artifact_file": "electricity_random_forest-020d231e42aa.joblib",
+    "sha256": "012476323acc945157ffca035b79bc732d0399ffbc3c2f0c5ffd23d3aeef55ac",
+    "run_id": "020d231e42aa",
+    "saved_at": "2026-11-12T11:15:25.761149+00:00"
+  },
+  "electricity_xgboost": {
+    "domain": "Electricity",
+    "version": "2.1.0",
+    "status": "Research",
+    "training_dataset": "Synthetic electricity telemetry (electricity_telemetry_clean.csv)",
+    "dataset_sha256": "cc85fafb9c5d84526a996eed52a5c7601c3a094ce70e7ae6449760a5169b3fab",
+    "features": [
+      "global_active_power_kw",
+      "global_reactive_power_kvar",
+      "voltage_v",
+      "current_a",
+      "power_factor",
+      "frequency_hz",
+      "thd_percent",
+      "substation_temp_c"
+    ],
+    "splits": {
+      "train": {
+        "start_row": 0,
+        "end_row": 6131,
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-09-13T11:00:00+00:00",
+        "class_counts": {
+          "Normal": 5910,
+          "Voltage_Sag": 60,
+          "False_Data_Injection": 60,
+          "Frequency_Instability": 40,
+          "Harmonic_Resonance": 32,
+          "Voltage_Surge": 30
+        }
+      },
+      "validation": {
+        "start_row": 6132,
+        "end_row": 7006,
+        "start": "2025-09-13T12:00:00+00:00",
+        "end": "2025-10-19T22:00:00+00:00",
+        "class_counts": {
+          "Normal": 857,
+          "Harmonic_Resonance": 18
+        }
+      },
+      "test": {
+        "start_row": 7007,
+        "end_row": 8759,
+        "start": "2025-10-19T23:00:00+00:00",
+        "end": "2025-12-31T23:00:00+00:00",
+        "class_counts": {
+          "Normal": 1703,
+          "Thermal_Overload": 50
+        }
+      }
+    },
+    "unseen_validation_classes": [],
+    "unseen_test_classes": [
+      "Thermal_Overload"
+    ],
+    "limitations": "Synthetic single-episode incident classes. The final period contains no known incident class.",
+    "libraries": {
+      "sklearn": "1.9.1",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0",
+      "numpy": "2.3.3",
+      "pandas": "3.0.0"
+    },
+    "random_seed": 42,
+    "type": "ThreatClassifier",
+    "algorithm": "XGBoost",
+    "classes": [
+      "False_Data_Injection",
+      "Frequency_Instability",
+      "Harmonic_Resonance",
+      "Normal",
+      "Voltage_Sag",
+      "Voltage_Surge"
+    ],
+    "feature_importances": {
+      "global_active_power_kw": 0.2981,
+      "global_reactive_power_kvar": 0.0192,
+      "voltage_v": 0.3248,
+      "current_a": 0.0252,
+      "power_factor": 0.1917,
+      "frequency_hz": 0.1229,
+      "thd_percent": 0.004,
+      "substation_temp_c": 0.0141
+    },
+    "metrics": {
+      "accuracy": 0.9703,
+      "macro_f1": 0.3283,
+      "weighted_f1": 0.9569,
+      "macro_average": {
+        "precision": 0.3238,
+        "recall": 0.3329,
+        "f1_score": 0.3283,
+        "support": 1753
+      },
+      "weighted_average": {
+        "precision": 0.9437,
+        "recall": 0.9703,
+        "f1_score": 0.9569,
+        "support": 1753
+      },
+      "per_class_summary": {
+        "Normal": {
+          "precision": 0.9714,
+          "recall": 0.9988,
+          "f1_score": 0.9849,
+          "support": 1703
+        },
+        "Thermal_Overload": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 50
+        },
+        "Voltage_Surge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_labels": [
+        "Normal",
+        "Thermal_Overload",
+        "Voltage_Surge"
+      ],
+      "confusion_matrix": [
+        [
+          1701,
+          0,
+          2
+        ],
+        [
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "prediction_counts": {
+        "Normal": 1751,
+        "Thermal_Overload": 0,
+        "Voltage_Surge": 2
+      },
+      "unseen_test_classes": [
+        "Thermal_Overload"
+      ],
+      "training_classes_without_test_support": [
+        "False_Data_Injection",
+        "Frequency_Instability",
+        "Harmonic_Resonance",
+        "Voltage_Sag",
+        "Voltage_Surge"
+      ]
+    },
+    "validation_metrics": {
+      "accuracy": 0.9989,
+      "macro_f1": 0.6665,
+      "weighted_f1": 0.9994,
+      "macro_average": {
+        "precision": 0.6667,
+        "recall": 0.6663,
+        "f1_score": 0.6665,
+        "support": 875
+      },
+      "weighted_average": {
+        "precision": 1.0,
+        "recall": 0.9989,
+        "f1_score": 0.9994,
+        "support": 875
+      },
+      "per_class_summary": {
+        "Harmonic_Resonance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 18
+        },
+        "Normal": {
+          "precision": 1.0,
+          "recall": 0.9988,
+          "f1_score": 0.9994,
+          "support": 857
+        },
+        "Voltage_Surge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_labels": [
+        "Harmonic_Resonance",
+        "Normal",
+        "Voltage_Surge"
+      ],
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          856,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "prediction_counts": {
+        "Harmonic_Resonance": 18,
+        "Normal": 856,
+        "Voltage_Surge": 1
+      },
+      "unseen_test_classes": [],
+      "training_classes_without_test_support": [
+        "False_Data_Injection",
+        "Frequency_Instability",
+        "Voltage_Sag",
+        "Voltage_Surge"
+      ]
+    },
+    "artifact_file": "electricity_xgboost-020d231e42aa.joblib",
+    "sha256": "771ca3cde8dce4955d7a6c027d02388e944381710ee5c107f396c08ba9725813",
+    "run_id": "020d231e42aa",
+    "saved_at": "2026-11-12T11:15:25.761149+00:00"
+  }
+}
