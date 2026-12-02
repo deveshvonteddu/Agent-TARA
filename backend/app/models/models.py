@@ -1,4 +1,6 @@
 import datetime
+import json
+import math
 from sqlalchemy import (
     Column, Integer, String, Float, Boolean, DateTime, Text, ForeignKey, Index
 )
@@ -197,6 +199,24 @@ class ElectricityTelemetry(Base):
     anomaly_details = Column(Text, nullable=True)
     is_simulated = Column(Boolean, default=False)
     ingestion_time = Column(DateTime(timezone=True), default=utcnow)
+
+    def _features(self):
+        try:
+            value = json.loads(self.model_features or '{}')
+            return value if isinstance(value, dict) else {}
+        except (ValueError, TypeError):
+            return {}
+
+    @property
+    def frequency_hz(self):
+        value = self._features().get('frequency_hz')
+        return value if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) else None
+
+    @property
+    def simulation_scenario_id(self):
+        provenance = self._features().get('_simulation', {})
+        value = provenance.get('scenario_id') if isinstance(provenance, dict) else None
+        return value if self.is_simulated and isinstance(value, str) else None
 
 class RemediationAction(Base):
     __tablename__ = "remediation_actions"

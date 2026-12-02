@@ -44,6 +44,8 @@ export const OverviewPage: React.FC = () => {
 
   useEffect(() => {
     loadData();
+    const interval = setInterval(loadData, 5000);
+    return () => clearInterval(interval);
   }, []);
 
   const handleRunAssessment = async () => {
@@ -271,7 +273,7 @@ export const OverviewPage: React.FC = () => {
               <div className="text-xl font-bold text-amber-400 mt-0.5">
                 {summary?.electricity_monitoring?.latest_kw != null ? `${summary.electricity_monitoring.latest_kw} kW` : 'No data'}
               </div>
-              <div className="text-[10px] text-slate-500">Nominal: 0.5-3.5 kW</div>
+              <div className="text-[10px] text-slate-500">Latest stored observation</div>
             </div>
 
             <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
@@ -283,9 +285,9 @@ export const OverviewPage: React.FC = () => {
             <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
               <div className="text-[11px] text-slate-400">Metering Health</div>
               <div className={`text-sm font-bold mt-1 ${summary?.electricity_monitoring?.has_anomaly ? 'text-red-400' : 'text-emerald-400'}`}>
-                {summary?.electricity_monitoring?.has_anomaly ? 'ANOMALY DETECTED' : 'Normal Grid Load'}
+                {summary?.electricity_monitoring?.source_label?.startsWith('Scenario simulation') ? 'Simulation — not assessed' : summary?.electricity_monitoring?.has_anomaly ? 'ANOMALY DETECTED' : 'Normal Grid Load'}
               </div>
-              <div className="text-[10px] text-slate-500">UCI Dataset Pipeline</div>
+              <div className="text-[10px] text-slate-500">Persisted electricity telemetry</div>
             </div>
           </div>
 

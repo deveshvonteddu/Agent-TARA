@@ -178,6 +178,8 @@ class WaterTelemetryOut(BaseModel):
         from_attributes = True
 
 class ElectricityTelemetryOut(BaseModel):
+    frequency_hz: Optional[float] = None
+    simulation_scenario_id: Optional[str] = None
     id: int
     asset_id: Optional[str] = None
     timestamp: datetime

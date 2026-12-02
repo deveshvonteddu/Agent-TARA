@@ -7,13 +7,14 @@ const vm = require('node:vm');
 const ts = require('typescript');
 
 function load(relative, globals = {}, imports = {}) {
-  const source = fs.readFileSync(path.join(__dirname, '..', relative), 'utf8');
+  // Vite supplies import.meta.env; this CommonJS VM supplies the same test boundary.
+  const source = fs.readFileSync(path.join(__dirname, '..', relative), 'utf8').replaceAll('import.meta.env', '__viteEnv');
   const { outputText } = ts.transpileModule(source, { compilerOptions: {
     module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React,
     target: ts.ScriptTarget.ES2022, esModuleInterop: true,
   } });
   const exports = {};
-  vm.runInNewContext(outputText, { exports, Error, ...globals, require(name) {
+  vm.runInNewContext(outputText, { exports, Error, __viteEnv: {}, ...globals, require(name) {
     assert.ok(name in imports, `Unexpected import: ${name}`);
     return imports[name];
   } });

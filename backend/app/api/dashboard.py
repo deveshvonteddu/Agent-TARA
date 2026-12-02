@@ -39,14 +39,14 @@ def get_dashboard_summary(db: Session = Depends(get_db)):
         "source_label": ("No telemetry" if not latest_water else "Simulated Demo" if latest_water.is_simulated else "Authenticated gateway record" if latest_water.is_authenticated else "Non-simulated / origin unverified")
     }
 
-    latest_elec = db.query(ElectricityTelemetry).order_by(ElectricityTelemetry.timestamp.desc()).first()
+    latest_elec = db.query(ElectricityTelemetry).order_by(ElectricityTelemetry.timestamp.desc(), ElectricityTelemetry.id.desc()).first()
     elec_health = {
         "has_data": latest_elec is not None,
         "latest_kw": latest_elec.global_active_power if latest_elec else None,
         "has_anomaly": latest_elec.anomaly_flag if latest_elec else False,
         "last_seen": latest_elec.timestamp.isoformat() if latest_elec else None,
         "is_simulated": latest_elec.is_simulated if latest_elec else True,
-        "source_label": ("No telemetry" if not latest_elec else "Unassigned dataset" if latest_elec.asset_id is None else "Assigned simulated dataset" if latest_elec.is_simulated else "Assigned recorded dataset")
+        "source_label": ("No telemetry" if not latest_elec else "Scenario simulation (not a physical meter)" if latest_elec.simulation_scenario_id else "Unassigned dataset" if latest_elec.asset_id is None else "Assigned simulated dataset" if latest_elec.is_simulated else "Assigned recorded dataset")
     }
 
     # Audit integrity status (verified live)
@@ -108,11 +108,13 @@ def get_dashboard_trends(db: Session = Depends(get_db)):
         for r in water_readings
     ]
 
-    elec_readings = db.query(ElectricityTelemetry).order_by(ElectricityTelemetry.timestamp.asc()).limit(30).all()
+    elec_readings = list(reversed(db.query(ElectricityTelemetry).order_by(ElectricityTelemetry.timestamp.desc(), ElectricityTelemetry.id.desc()).limit(30).all()))
     elec_trend = [
         {
             "time": r.timestamp.strftime("%H:%M:%S") if r.timestamp else "",
             "power_kw": r.global_active_power,
+            "frequency_hz": r.frequency_hz,
+            "current_a": r.global_intensity,
             "voltage": r.voltage,
             "anomaly": r.anomaly_flag
         }

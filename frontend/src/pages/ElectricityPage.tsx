@@ -15,8 +15,8 @@ import {
   Layers,
   BatteryCharging
 } from 'lucide-react';
-import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, BarChart, Bar, Cell } from 'recharts';
 import { api } from '../services/api';
+import { ElectricityHistory } from '../components/ElectricityHistory';
 
 export const ElectricityPage: React.FC = () => {
   const [telemetry, setTelemetry] = useState<any[]>([]);
@@ -31,13 +31,11 @@ export const ElectricityPage: React.FC = () => {
   const loadData = async () => {
     try {
       setLoading(true);
-      const [telRes, gridRes, consRes] = await Promise.all([
+      const [telRes, consRes] = await Promise.all([
         api.getElectricityTelemetry(40),
-        api.getLiveGridTelemetry().catch((e) => ({ success: false, error: e.message })),
         api.getElectricityConsumptionSummary().catch(() => null)
       ]);
-      setTelemetry(telRes.reverse());
-      setGridData(gridRes);
+      setTelemetry([...telRes].reverse());
       setConsumptionSummary(consRes);
     } catch (err) {
       console.error(err);
@@ -46,10 +44,14 @@ export const ElectricityPage: React.FC = () => {
     }
   };
 
+  const refreshGrid = () => api.getLiveGridTelemetry()
+    .then(setGridData).catch((e) => setGridData({ success: false, error: e.message }));
+
   useEffect(() => {
     loadData();
+    refreshGrid(); // Optional external grid availability must not block stored history.
     api.getAssets({ domain: 'Electricity' }).then(setAssets).catch(console.error);
-    const interval = setInterval(loadData, 30000); // Polling every 30s
+    const interval = setInterval(loadData, 5000); // Read persisted history; never advances a simulation.
     return () => clearInterval(interval);
   }, []);
 
@@ -67,13 +69,6 @@ export const ElectricityPage: React.FC = () => {
       setUploading(false);
     }
   };
-
-  const chartData = telemetry.map((t) => ({
-    time: t.timestamp ? new Date(t.timestamp).toLocaleTimeString() : '',
-    power: t.global_active_power,
-    voltage: t.voltage,
-    anomaly: t.anomaly_flag
-  }));
 
   const latest = telemetry.length > 0 ? telemetry[telemetry.length - 1] : null;
   const isFacilitySimulated = consumptionSummary?.is_simulated ?? true;
@@ -125,7 +120,7 @@ export const ElectricityPage: React.FC = () => {
             <input type="file" accept=".csv,.txt" onChange={handleCsvUpload} className="hidden" />
           </label>
           <button
-            onClick={loadData}
+            onClick={() => { refreshGrid(); return loadData(); }}
             title="Refresh All Electricity Data"
             className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition"
           >
@@ -317,46 +312,12 @@ export const ElectricityPage: React.FC = () => {
               {latest?.global_active_power != null ? `${latest.global_active_power.toFixed(2)} kW` : '--'}
             </div>
             <div className="text-[11px] text-slate-400 mt-1">
-              RMS Voltage: <span className="font-mono text-slate-300">{latest?.voltage?.toFixed(1) || '230.0'} V</span>
+              RMS Voltage: <span className="font-mono text-slate-300">{latest?.voltage != null ? `${latest.voltage.toFixed(1)} V` : 'No data'}</span>
             </div>
           </div>
         </div>
 
-        {/* Electricity Power Trend Chart */}
-        <div className="p-5 rounded-xl bg-[#0b1220] border border-slate-800/80 shadow-md">
-          <div className="flex justify-between items-center pb-3 border-b border-slate-800 mb-4">
-            <h2 className="text-sm font-bold text-white">Active Electric Power Consumption Waveform (kW)</h2>
-            <div className="flex items-center space-x-3 text-xs">
-              <span className="flex items-center space-x-1.5 text-amber-400">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                <span>Active Power (kW)</span>
-              </span>
-              <span className="flex items-center space-x-1.5 text-red-400">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-400"></span>
-                <span>2.80-Sigma Anomaly Threshold</span>
-              </span>
-            </div>
-          </div>
-
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData}>
-                <defs>
-                  <linearGradient id="elecGradFull" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#f59e0b" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="time" stroke="#64748b" tick={{ fontSize: 10 }} />
-                <YAxis stroke="#64748b" tick={{ fontSize: 10 }} />
-                <Tooltip contentStyle={{ backgroundColor: '#0b1220', borderColor: '#334155', fontSize: '12px' }} />
-                <Area type="monotone" dataKey="power" name="Active Power (kW)" stroke="#f59e0b" strokeWidth={2} fillOpacity={1} fill="url(#elecGradFull)" />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
+        <ElectricityHistory readings={telemetry} />
         {/* Telemetry Ingestion Log */}
         <div className="p-5 rounded-xl bg-[#0b1220] border border-slate-800/80 shadow-md">
           <h2 className="text-sm font-bold text-white mb-2">Recorded Electricity Telemetry Frames</h2>
@@ -381,7 +342,7 @@ export const ElectricityPage: React.FC = () => {
                       {t.timestamp ? new Date(t.timestamp).toLocaleTimeString() : ''}
                     </td>
                     <td className="px-3 py-2 text-amber-400 font-bold">{t.global_active_power.toFixed(3)} kW</td>
-                    <td className="px-3 py-2 text-slate-300">{t.voltage ? `${t.voltage.toFixed(1)} V` : '230.0 V'}</td>
+                    <td className="px-3 py-2 text-slate-300">{t.voltage != null ? `${t.voltage.toFixed(1)} V` : 'No data'}</td>
                     <td className="px-3 py-2 text-slate-400 text-[10px]">
                       {t.sub_metering_1}/{t.sub_metering_2}/{t.sub_metering_3}
                     </td>
@@ -389,7 +350,7 @@ export const ElectricityPage: React.FC = () => {
                       <span className={`px-1.5 py-0.5 rounded text-[10px] ${
                         t.is_simulated ? 'bg-amber-500/20 text-amber-400' : 'bg-emerald-500/20 text-emerald-400'
                       }`}>
-                        {t.is_simulated ? 'SIMULATED' : 'CSV INGEST'}
+                        {t.simulation_scenario_id ? `SIMULATION: ${t.simulation_scenario_id}` : t.is_simulated ? 'SIMULATED' : 'CSV INGEST'}
                       </span>
                     </td>
                     <td className="px-3 py-2">
@@ -398,7 +359,7 @@ export const ElectricityPage: React.FC = () => {
                           {t.anomaly_details || 'Outlier'}
                         </span>
                       ) : (
-                        <span className="text-emerald-400 font-sans text-[11px]">Nominal</span>
+                        <span className="text-emerald-400 font-sans text-[11px]">{t.simulation_scenario_id ? 'Not assessed' : 'Nominal'}</span>
                       )}
                     </td>
                   </tr>

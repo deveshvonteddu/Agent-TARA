@@ -8,6 +8,9 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, ConfigDict
 from typing import Any, Optional
 from app.services.simulation_lab import standalone_lab_status
+from sqlalchemy.orm import Session
+from app.database.session import get_db
+from app.services.simulation_telemetry import persist_electricity_step
 
 from app.simulations.engine import (
     simulation_engine,
@@ -62,9 +65,12 @@ def select_scenario(scenario_id: str):
         raise HTTPException(status_code=404, detail=str(e))
 
 @router.post("/step")
-def step_simulation():
+def step_simulation(db: Session = Depends(get_db)):
     """Step forward by 1 tick."""
-    return simulation_engine.step()
+    frame = simulation_engine.step()
+    if frame["domain"] == "electricity":
+        persist_electricity_step(db, frame)
+    return frame
 
 @router.post("/control")
 def execute_control(req: ControlActionRequest):
