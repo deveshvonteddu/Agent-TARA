@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from typing import List
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -70,14 +70,18 @@ class Settings(BaseModel):
     LLM_BASE_URL: str = os.getenv("LLM_BASE_URL", "")
     
     # CORS
-    CORS_ORIGINS: List[str] = [
+    CORS_ORIGINS: List[str] = Field(default_factory=lambda: (
+        [origin.strip() for origin in os.environ["CORS_ORIGINS"].split(",") if origin.strip()]
+        if "CORS_ORIGINS" in os.environ else
+        ([] if os.getenv("ENVIRONMENT", "development") == "production" else [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
         "http://localhost:8050",
         "http://127.0.0.1:8050",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-    ]
+    ])
+    ))
 
     @model_validator(mode="after")
     def validate_deployment(self):
